@@ -1,0 +1,32 @@
+<%- include('../partials/header') %>
+
+<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+    <h2>Admin Dashboard</h2>
+    <a href="/admin/form" class="btn" style="width: auto;">+ New Blog</a>
+</div>
+
+<div class="card">
+    <h3>Welcome, <%= user.username %>!</h3>
+    <p style="color: var(--text-muted); margin-top: 0.5rem;">Here is a quick overview of your latest blog posts.</p>
+</div>
+
+<h3 style="margin-top: 2rem; margin-bottom: 1rem;">Recent Posts</h3>
+
+<% if (blogs.length === 0) { %>
+    <p style="color: var(--text-muted);">No blog posts found. Create one now!</p>
+<% } else { %>
+    <div class="dashboard-grid">
+        <% blogs.forEach(blog => { %>
+            <div class="blog-card">
+                <h3><%= blog.title %></h3>
+                <p style="margin: 0.5rem 0;"><%= blog.content %></p>
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 1rem;">
+                    <small style="color: var(--primary);"><%= new Date(blog.createdAt).toLocaleDateString() %></small>
+                    <a href="/admin/table" class="btn-small" style="background: rgba(255,255,255,0.1); color: white;">Manage</a>
+                </div>
+            </div>
+        <% }) %>
+    </div>
+<% } %>
+
+<%- include('../partials/footer') %>

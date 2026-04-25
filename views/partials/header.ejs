@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BlogE</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <a href="/" class="logo">BlogE.</a>
+            <div class="nav-links">
+                <% if (typeof user !== 'undefined' && user) { %>
+                    <a href="/admin/dashboard">Dashboard</a>
+                    <a href="/admin/form">Add Blog</a>
+                    <a href="/admin/table">Manage</a>
+                    <a href="/logout" class="btn-logout">Logout (<%= user.username %>)</a>
+                <% } else { %>
+                    <a href="/login">Login</a>
+                    <a href="/register">Register</a>
+                <% } %>
+            </div>
+        </nav>
+    </header>
+    <main>
